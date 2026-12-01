@@ -1,0 +1,26 @@
+@if (messages().length === 0) {
+  <div class="empty">
+    <pc-mascot class="empty__mascot" [size]="88" />
+    <h2 class="empty__title">{{ text.emptyTitle }}</h2>
+    <p class="empty__hint">{{ text.emptyHint }}</p>
+    <pc-quick-replies class="empty__replies" [options]="suggestions()" (pick)="pick.emit($event)" />
+  </div>
+} @else {
+  <ol class="list" [attr.aria-label]="text.listLabel">
+    @for (message of messages(); track message.id; let last = $last) {
+      <li class="list__item" [class.list__item--user]="message.role === 'user'">
+        <pc-message-bubble
+          [message]="message"
+          [streaming]="streaming() && last"
+          [suggestions]="last ? suggestions() : []"
+          (pick)="pick.emit($event)"
+        />
+      </li>
+    }
+    @if (activeTool(); as activity) {
+      <li class="list__item">
+        <pc-tool-chip [activity]="activity" />
+      </li>
+    }
+  </ol>
+}

@@ -1,0 +1,28 @@
+<section class="chat">
+  <div #scroller class="chat__scroller" (scroll)="onScroll()">
+    @if (booting()) {
+      <p class="chat__booting">{{ text.chat.loadingHistory }}</p>
+    } @else {
+      <pc-message-list
+        [messages]="store.messages()"
+        [activeTool]="store.activeTool()"
+        [streaming]="streaming()"
+        [suggestions]="quickReplies()"
+        (pick)="send($event)"
+      />
+    }
+  </div>
+
+  @if (hasUnseen()) {
+    <button type="button" class="chat__unseen" (click)="scrollToBottom()">
+      {{ text.chat.newMessages }}
+    </button>
+  }
+
+  <div class="chat__footer">
+    @if (errorText(); as message) {
+      <pc-error-banner [message]="message" />
+    }
+    <pc-composer [busy]="!store.canSend()" (send)="send($event)" />
+  </div>
+</section>

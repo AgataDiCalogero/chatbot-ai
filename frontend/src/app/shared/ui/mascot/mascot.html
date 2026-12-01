@@ -1,0 +1,71 @@
+<svg
+  class="mascot"
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+>
+  <g class="mascot__body">
+    <!-- braccine corte, quella destra saluta -->
+    <path class="mascot__arm" d="M22 44c-4 1-7 4-7 8" />
+    <path class="mascot__arm mascot__arm--wave" d="M42 44c4-1 7-4 8-8" />
+
+    <!-- Broccolino: tema scuro -->
+    <g class="mascot__broccoli">
+      <path class="mascot__stalk" d="M26 40h12v12a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" />
+      <ellipse class="mascot__stalk" cx="27" cy="57" rx="4" ry="2" />
+      <ellipse class="mascot__stalk" cx="37" cy="57" rx="4" ry="2" />
+      <g class="mascot__head">
+        <circle cx="17" cy="30" r="10" />
+        <circle cx="47" cy="30" r="10" />
+        <circle cx="24" cy="19" r="10" />
+        <circle cx="40" cy="19" r="10" />
+        <circle cx="32" cy="14" r="9" />
+        <circle cx="32" cy="30" r="15" />
+      </g>
+      <circle class="mascot__highlight" cx="26" cy="12" r="2.5" />
+    </g>
+
+    <!-- Avocado: tema chiaro -->
+    <g class="mascot__avocado">
+      <path
+        class="mascot__skin"
+        d="M32 8c7 0 9 7 10 13 2 8 9 12 9 21 0 9-8 15-19 15S13 51 13 42c0-9 7-13 9-21 1-6 3-13 10-13z"
+      />
+      <path
+        class="mascot__flesh"
+        d="M32 13c5 0 7 6 8 11 1 7 7 10 7 17 0 7-6 12-15 12s-15-5-15-12c0-7 6-10 7-17 1-5 3-11 8-11z"
+      />
+      <circle class="mascot__seed" cx="32" cy="49" r="7.5" />
+      <ellipse class="mascot__seed-light" cx="29.5" cy="46" rx="2.2" ry="1.4" />
+    </g>
+
+    <!-- Pera: tema terra -->
+    <g class="mascot__pear">
+      <path class="mascot__stem" d="M32 10c1-4 3-6 6-7" />
+      <path class="mascot__leaf" d="M33 9c4-4 9-4 12-1-4 3-9 3-12 1z" />
+      <path
+        class="mascot__fruit"
+        d="M32 10c6 0 8 7 9 13 2 7 8 10 8 19 0 9-8 15-17 15s-17-6-17-15c0-9 6-12 8-19 1-6 3-13 9-13z"
+      />
+      <ellipse class="mascot__highlight" cx="24" cy="20" rx="2.5" ry="4" />
+    </g>
+
+    <!-- occhi grandi e bassi, con bianco, pupilla e luce -->
+    <g class="mascot__eyes">
+      <g class="mascot__eye">
+        <circle class="mascot__sclera" cx="26" cy="32" r="4.2" />
+        <circle class="mascot__pupil" cx="26.6" cy="32.6" r="2.4" />
+        <circle class="mascot__glint" cx="27.6" cy="31.2" r="1" />
+      </g>
+      <g class="mascot__eye">
+        <circle class="mascot__sclera" cx="38" cy="32" r="4.2" />
+        <circle class="mascot__pupil" cx="38.6" cy="32.6" r="2.4" />
+        <circle class="mascot__glint" cx="39.6" cy="31.2" r="1" />
+      </g>
+    </g>
+    <path class="mascot__smile" d="M29.5 38.5c1.2 1.6 3.8 1.6 5 0" />
+    <circle class="mascot__cheek" cx="20.5" cy="37" r="2.4" />
+    <circle class="mascot__cheek" cx="43.5" cy="37" r="2.4" />
+  </g>
+</svg>

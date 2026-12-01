@@ -1,0 +1,27 @@
+// Variabili SCSS: le custom property non funzionano nelle media query.
+$bp-sm: 600px;
+$bp-md: 900px;
+
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin until($bp) {
+  @media (max-width: ($bp - 1px)) {
+    @content;
+  }
+}
+
+// Testo solo per le tecnologie assistive: stesso effetto della classe globale, ma dentro una media query.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

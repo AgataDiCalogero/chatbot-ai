@@ -1,0 +1,138 @@
+.replies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.replies__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  // L'azione secondaria sta a destra, sulla stessa riga se c'è spazio.
+  &--secondary {
+    margin-left: auto;
+  }
+}
+
+.replies__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--tap-target) - var(--space-1));
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-glass-strong), var(--color-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    var(--shadow-sm);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50% 0;
+    background: var(--color-primary);
+    transform: rotate(45deg);
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 25%),
+      0 10px 24px -14px color-mix(in oklab, var(--color-primary) 70%, transparent),
+      0 0 0 4px color-mix(in oklab, var(--color-primary) 10%, transparent);
+    transform: translateY(-2px);
+
+    &::before {
+      transform: rotate(45deg) scale(1.25);
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+  }
+
+  // Terzo livello (ghost): niente bordo né riempimento, così le scelte in contorno restano
+  // in primo piano. Lo stato hover è una sottolineatura, non un'ombra.
+  &--secondary,
+  &--secondary:hover {
+    padding-inline: var(--space-2);
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transform: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &--secondary:hover {
+    color: var(--color-text);
+    text-decoration-color: currentcolor;
+  }
+}
+
+// Dentro una bolla: chip compatti in contorno, allineati al testo dell'assistente.
+:host-context(.bubble) {
+  .replies__chip {
+    min-height: 2.25rem;
+    padding: 0 var(--space-3) 0 var(--space-2);
+    border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--color-primary);
+    font-size: var(--text-xs);
+
+    &:hover {
+      background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+      box-shadow: none;
+    }
+  }
+
+  // Il ghost resta ghost anche dentro la bolla (la regola sopra ha più specificità).
+  .replies__chip--secondary,
+  .replies__chip--secondary:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+  }
+
+  .replies__chip--secondary:hover {
+    color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replies__chip,
+  .replies__chip::before {
+    transition: none;
+  }
+}

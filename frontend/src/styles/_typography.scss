@@ -1,0 +1,39 @@
+// Font self-hosted: nessuna richiesta verso terzi.
+@use '@fontsource/cormorant-garamond/400.css' as cormorant-400;
+@use '@fontsource/cormorant-garamond/400-italic.css' as cormorant-400-italic;
+@use '@fontsource/cormorant-garamond/500.css' as cormorant-500;
+@use '@fontsource/cormorant-garamond/500-italic.css' as cormorant-500-italic;
+@use '@fontsource/cormorant-garamond/600.css' as cormorant-600;
+@use '@fontsource-variable/manrope/index.css' as manrope;
+@use '@fontsource/space-mono/400.css' as space-mono-400;
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+// Etichette tecniche (stato, conteggi, tag): monospazio piccolo e spaziato.
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}

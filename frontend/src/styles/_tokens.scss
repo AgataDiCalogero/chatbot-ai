@@ -1,0 +1,164 @@
+// Token del design system (docs/design-system.md). Unico posto con valori esadecimali.
+// Tre temi: chiaro (carta), scuro (grafite e arancio), terra (muschio, corteccia, sabbia, rame).
+
+@mixin dark-palette {
+  --color-bg: #121211;
+  --color-bg-deep: #1a1a18;
+  --color-surface: #1d1d1b;
+  --color-glass: rgb(255 255 255 / 6%);
+  --color-glass-strong: rgb(255 255 255 / 10%);
+  --color-sunken: rgb(0 0 0 / 30%);
+  --color-border: rgb(241 237 228 / 12%);
+  --color-border-strong: #7c786d;
+  --color-text: #f1ede4;
+  --color-text-muted: #a39e92;
+  --color-primary: #a7d9a0;
+  --color-primary-hover: #bfe6b8;
+  --color-on-primary: #121211;
+  --color-accent: #ff7a45;
+  --color-accent-text: #ff8f5e;
+  --color-focus: #ffb58f;
+  --color-danger: #f2a79e;
+  --color-danger-subtle: #3a1e1c;
+  --color-blob-1: #1f4d33;
+  --color-blob-2: #7a3418;
+  --color-blob-3: #2c3a2c;
+  --mascot-broccoli: block;
+  --mascot-avocado: none;
+  --mascot-pear: none;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 50%);
+  --shadow-md: 0 24px 40px -26px rgb(0 0 0 / 70%);
+  color-scheme: dark;
+}
+
+@mixin earth-palette {
+  --color-bg: #1e241c;
+  --color-bg-deep: #2a2f22;
+  --color-surface: #283026;
+  --color-glass: rgb(239 230 211 / 7%);
+  --color-glass-strong: rgb(239 230 211 / 12%);
+  --color-sunken: rgb(0 0 0 / 28%);
+  --color-border: rgb(239 230 211 / 14%);
+  --color-border-strong: #847c66;
+  --color-text: #efe6d3;
+  --color-text-muted: #b4ab93;
+  --color-primary: #cdb97f;
+  --color-primary-hover: #ddcb97;
+  --color-on-primary: #1e241c;
+  --color-accent: #d9814f;
+  --color-accent-text: #e4956a;
+  --color-focus: #f0c39a;
+  --color-danger: #f0a9a0;
+  --color-danger-subtle: #3d2420;
+  --color-blob-1: #3f6b3a;
+  --color-blob-2: #6b4a2b;
+  --color-blob-3: #8a7a3c;
+  --mascot-broccoli: none;
+  --mascot-avocado: none;
+  --mascot-pear: block;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 45%);
+  --shadow-md: 0 24px 40px -26px rgb(0 0 0 / 65%);
+  color-scheme: dark;
+}
+
+:root {
+  --color-bg: #f4f1ea;
+  --color-bg-deep: #e8e3d6;
+  --color-surface: #fbf9f4;
+  --color-glass: rgb(255 255 255 / 55%);
+  --color-glass-strong: rgb(255 255 255 / 80%);
+  --color-sunken: rgb(255 255 255 / 70%);
+  --color-border: rgb(26 26 23 / 12%);
+  --color-border-strong: #857f72;
+  --color-text: #1a1a17;
+  --color-text-muted: #5f5b51;
+  --color-primary: #2f6a46;
+  --color-primary-hover: #255538;
+  --color-on-primary: #f4f1ea;
+  --color-accent: #c2491f;
+  --color-accent-text: #a63d17;
+  --color-focus: #a63d17;
+  --color-danger: #a8261c;
+  --color-danger-subtle: #fbe9e6;
+  --color-blob-1: #9cc49a;
+  --color-blob-2: #e9b48f;
+  --color-blob-3: #cfd8b0;
+  // Mascotte del tema: broccolino, avocado o pera (una sola visibile).
+  --mascot-broccoli: none;
+  --mascot-avocado: block;
+  --mascot-pear: none;
+  // Colori dell'avocado: polpa chiara, buccia scura, nocciolo bruno.
+  --color-avocado-flesh: #d6d99b;
+  --color-avocado-skin: #2d5a36;
+  --color-avocado-seed: #9c5a30;
+  --shadow-sm: 0 1px 2px rgb(26 26 23 / 8%);
+  --shadow-md: 0 24px 40px -26px rgb(26 26 23 / 35%);
+  color-scheme: light;
+
+  --font-heading: 'Cormorant Garamond', georgia, serif;
+  --font-body: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.9rem;
+  --text-label: 0.68rem;
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
+  --leading-bubble: 1.65;
+  --tracking-label: 0.1em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --blur-glass: 14px;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 600ms;
+  --duration-enter: 700ms;
+  --stagger: 70ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --chat-max-width: 48rem;
+  --tap-target: 2.75rem;
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 2px;
+}
+
+// Scuro di sistema, salvo scelta esplicita dell'utente; poi le scelte esplicite.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='earth']) {
+    @include dark-palette;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark-palette;
+}
+
+:root[data-theme='earth'] {
+  @include earth-palette;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-enter: 0ms;
+    --stagger: 0ms;
+  }
+}

@@ -1,0 +1,16 @@
+# Frontend su Netlify. La base è la cartella del progetto Angular: il runtime Angular di Netlify
+# confronta la cartella pubblicata con l'outputPath di angular.json a partire da lì.
+# Le dipendenze arrivano comunque dalla root: npm riconosce il workspace.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist/frontend/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Applicazione a pagina singola: ogni percorso serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out-tsc/
+coverage/
+.angular/
+backend/data/
+package-lock.json
+frontend/public/

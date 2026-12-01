@@ -1,0 +1,35 @@
+# Blueprint Render per il backend. Il frontend sta su Netlify (netlify.toml), il database su Turso.
+# I valori con `sync: false` si inseriscono nella dashboard di Render, mai nel repo.
+services:
+  - type: web
+    name: planty-chef-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # NODE_ENV=production fa saltare le devDependencies a `npm ci`, ma la build ha bisogno di tsc.
+    buildCommand: npm ci --include=dev && npm run build --workspace @planty-chef/backend
+    startCommand: npm run start --workspace @planty-chef/backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-5-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: SPOONACULAR_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false

@@ -1,0 +1,42 @@
+@if (message().role === 'assistant') {
+  <pc-mascot class="avatar" [size]="30" />
+}
+<article
+  class="bubble"
+  [class.bubble--user]="message().role === 'user'"
+  [class.bubble--assistant]="message().role === 'assistant'"
+  [class.bubble--streaming]="streaming()"
+  [attr.aria-busy]="streaming() ? 'true' : null"
+>
+  <span class="visually-hidden">
+    {{ message().role === 'user' ? text.youLabel : text.assistantLabel }}
+  </span>
+
+  @if (message().recipes.length > 0) {
+    <ul class="bubble__recipes">
+      @for (recipe of message().recipes; track recipe.id; let i = $index) {
+        <li
+          class="bubble__recipe reveal"
+          [class.bubble__recipe--detailed]="recipe.details !== null"
+          [style.--i]="i"
+        >
+          <pc-recipe-card [recipe]="recipe" />
+        </li>
+      }
+    </ul>
+  }
+
+  @if (message().content) {
+    <p class="bubble__text">{{ message().content }}</p>
+  } @else if (streaming()) {
+    <span class="bubble__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+  }
+
+  @if (suggestions().length > 0) {
+    <pc-quick-replies
+      class="bubble__replies"
+      [options]="suggestions()"
+      (pick)="pick.emit($event)"
+    />
+  }
+</article>

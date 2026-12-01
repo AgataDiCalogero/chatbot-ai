@@ -1,0 +1,41 @@
+<form class="composer" (submit)="$event.preventDefault(); submit()">
+  <label class="visually-hidden" for="composer-input">{{ text.composerLabel }}</label>
+  <textarea
+    #textarea
+    id="composer-input"
+    class="composer__input"
+    rows="1"
+    [placeholder]="text.composerPlaceholder"
+    [attr.maxlength]="maxLength()"
+    [value]="draft()"
+    aria-describedby="composer-hint"
+    (input)="draft.set(textarea.value)"
+    (keydown)="onKeydown($event)"
+  ></textarea>
+  <p id="composer-hint" class="visually-hidden">{{ text.composerHint }}</p>
+  <button
+    type="submit"
+    class="composer__send"
+    [class.composer__send--busy]="busy()"
+    [class.composer__send--sent]="justSent()"
+    (animationend)="onRippleEnd()"
+    [attr.aria-disabled]="busy() || !draft().trim()"
+    [attr.aria-label]="busy() ? text.sending : text.send"
+  >
+    @if (busy()) {
+      <span class="composer__spinner" aria-hidden="true"></span>
+    } @else {
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    }
+  </button>
+</form>

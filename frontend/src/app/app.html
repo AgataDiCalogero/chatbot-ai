@@ -1,0 +1,41 @@
+<a class="skip-link" href="#chat">{{ text.app.skipToChat }}</a>
+
+<div class="backdrop" aria-hidden="true">
+  <span class="backdrop__blob backdrop__blob--1"></span>
+  <span class="backdrop__blob backdrop__blob--2"></span>
+  <span class="backdrop__blob backdrop__blob--3"></span>
+</div>
+
+<header class="shell__header reveal" style="--i: 0">
+  <div class="shell__brand">
+    <h1 class="shell__title">
+      {{ text.app.name }} <em class="shell__title-accent">{{ text.app.nameAccent }}</em>
+    </h1>
+    <p class="shell__tagline">{{ text.app.tagline }}</p>
+  </div>
+  <div class="shell__actions">
+    <button type="button" class="shell__new-chat" (click)="chat.newChat()">
+      <svg
+        class="shell__new-chat-icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span class="shell__new-chat-label">{{ text.app.newChat }}</span>
+    </button>
+    <pc-theme-menu [value]="theme.preference()" (valueChange)="theme.setPreference($event)" />
+  </div>
+</header>
+
+<main id="chat" class="shell__main reveal" style="--i: 2" tabindex="-1">
+  <pc-chat-page />
+</main>
+
+<footer class="shell__footer reveal" style="--i: 4">
+  <p>{{ text.app.footer }}</p>
+</footer>

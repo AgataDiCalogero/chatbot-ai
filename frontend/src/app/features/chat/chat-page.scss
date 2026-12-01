@@ -1,0 +1,101 @@
+.chat {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.chat__scroller {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-2);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+
+  // Barra discreta: niente frecce né pista, un pomello sottile che compare solo al passaggio
+  // del mouse. Chrome ignora questi pseudo-elementi se si imposta scrollbar-width: per
+  // Firefox c'è il ripiego più sotto.
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    background-clip: padding-box;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-text) 22%, transparent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover {
+      scrollbar-color: color-mix(in oklab, var(--color-text) 22%, transparent) transparent;
+    }
+  }
+}
+
+.chat__booting {
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chat__unseen {
+  position: absolute;
+  bottom: calc(var(--tap-target) + var(--space-6));
+  left: 50%;
+  min-height: calc(var(--tap-target) - var(--space-2));
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.chat__footer {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+
+  // Filetto sfumato, non una riga piena.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-border) 25%,
+      var(--color-border) 75%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__scroller {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,46 @@
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.list__item {
+  display: grid;
+
+  &--user {
+    justify-items: end;
+  }
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 34rem;
+  margin: var(--space-7) auto;
+  text-align: center;
+}
+
+.empty__mascot {
+  justify-self: center;
+  margin-bottom: var(--space-2);
+}
+
+.empty__title {
+  font-size: var(--text-2xl);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+.empty__hint {
+  color: var(--color-text-muted);
+}
+
+.empty__replies {
+  margin-top: var(--space-4);
+
+  // Le pillole di partenza stanno al centro, sotto la mascotte.
+  ::ng-deep .replies,
+  ::ng-deep .replies__list {
+    justify-content: center;
+  }
+}

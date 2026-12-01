@@ -1,0 +1,13 @@
+{
+  "name": "@planty-chef/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contratto API condiviso tra backend e frontend: solo dichiarazioni di tipo, zero codice runtime",
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts"
+    }
+  }
+}

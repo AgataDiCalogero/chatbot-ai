@@ -1,0 +1,232 @@
+@use '../styles/breakpoints' as bp;
+
+:host {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+  background: radial-gradient(120% 80% at 50% 110%, var(--color-bg-deep), var(--color-bg) 60%);
+}
+
+// Forme sfocate che derivano lentamente dietro la chat: solo decorazione.
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation:
+    drift 20s ease-in-out infinite alternate,
+    breathe 9s ease-in-out infinite;
+  transition: background var(--duration-slow);
+
+  &--1 {
+    top: -140px;
+    left: -140px;
+    width: 440px;
+    height: 440px;
+    background: var(--color-blob-1);
+  }
+
+  &--2 {
+    top: 30%;
+    right: -140px;
+    width: 380px;
+    height: 380px;
+    background: var(--color-blob-2);
+    opacity: 0.4;
+    animation-delay: -7s;
+  }
+
+  &--3 {
+    bottom: -160px;
+    left: 30%;
+    width: 320px;
+    height: 320px;
+    background: var(--color-blob-3);
+    animation-delay: -12s;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop__blob {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  // Stessa colonna della chat: il padding laterale assorbe lo spazio in più.
+  padding: var(--space-4) max(var(--space-4), calc((100% - var(--chat-max-width)) / 2));
+  background: var(--color-glass);
+  backdrop-filter: blur(var(--blur-glass));
+
+  // Filetto sfumato al posto del bordo pieno: più leggero, più caldo.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-primary) 55%, transparent) 30%,
+      color-mix(in oklab, var(--color-accent) 55%, transparent) 70%,
+      transparent
+    );
+  }
+
+  @include bp.from(bp.$bp-sm) {
+    padding-top: var(--space-5);
+  }
+}
+
+.shell__main,
+.shell__footer {
+  width: min(100%, var(--chat-max-width));
+}
+
+.shell__brand {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.shell__title {
+  white-space: nowrap;
+}
+
+.shell__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.shell__new-chat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--color-glass-strong);
+  }
+}
+
+.shell__new-chat-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+// Su telefono resta solo l'icona, tonda: l'etichetta rimane per gli screen reader.
+@include bp.until(bp.$bp-sm) {
+  // Le icone partono dall'alto del titolo, non dal fondo della tagline.
+  .shell__actions {
+    align-self: flex-start;
+  }
+
+  .shell__new-chat {
+    justify-content: center;
+    width: var(--tap-target);
+    padding: 0;
+  }
+
+  .shell__new-chat-label {
+    @include bp.visually-hidden;
+  }
+}
+
+.shell__title-accent {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.shell__tagline {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.shell__main {
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.shell__footer {
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}

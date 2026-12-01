@@ -1,0 +1,40 @@
+{
+  "name": "planty-chef",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Planty Chef — assistente AI per ricette plant-based di POF (Planty of Food)",
+  "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently --names api,web --prefix-colors green,yellow \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @planty-chef/backend",
+    "dev:web": "npm run start --workspace @planty-chef/frontend",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "ingest": "npm run ingest --workspace @planty-chef/backend --",
+    "eval:prompt": "npm run eval:prompt --workspace @planty-chef/backend --"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^21.4.0",
+    "concurrently": "^10.0.5",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-n": "^18.3.0",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.8",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.70.0"
+  }
+}

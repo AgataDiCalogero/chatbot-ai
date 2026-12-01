@@ -1,0 +1,116 @@
+@use '../../../../styles/breakpoints' as bp;
+
+.menu {
+  position: relative;
+}
+
+.menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background var(--duration-fast) var(--ease-out);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--color-glass-strong);
+  }
+}
+
+.menu__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+.menu__chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-base) var(--ease-out);
+
+  [aria-expanded='true'] & {
+    transform: rotate(180deg);
+  }
+}
+
+// Su telefono il bottone è tondo con la sola icona: il nome accessibile sta in aria-label.
+@include bp.until(bp.$bp-sm) {
+  .menu__trigger {
+    justify-content: center;
+    width: var(--tap-target);
+    padding: 0;
+  }
+
+  .menu__label,
+  .menu__chevron {
+    display: none;
+  }
+}
+
+.menu__list {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  // Ancorata a destra come il bottone; se il bottone finisce a sinistra, si apre verso destra.
+  inset-inline: auto 0;
+  z-index: 2;
+  display: grid;
+  min-width: 10.5rem;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  animation: pop var(--duration-base) var(--ease-out);
+}
+
+.menu--start .menu__list {
+  inset-inline: 0 auto;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-align: left;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-glass-strong);
+  }
+}
+
+// Il tema scelto si vede da un punto pieno, non solo dal colore.
+.menu__check {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 50%;
+
+  [aria-checked='true'] & {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+}

@@ -1,0 +1,156 @@
+.mascot {
+  display: block;
+  overflow: visible;
+}
+
+.mascot__body {
+  transform-origin: 32px 58px;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.mascot__arm {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-primary) 70%, var(--color-bg));
+  stroke-width: 4;
+  stroke-linecap: round;
+
+  &--wave {
+    transform-origin: 42px 44px;
+    animation: wave 3s ease-in-out infinite;
+  }
+}
+
+.mascot__stalk {
+  fill: color-mix(in oklab, var(--color-primary) 70%, var(--color-bg));
+}
+
+.mascot__head circle {
+  fill: var(--color-primary);
+}
+
+// Una mascotte per tema: i token --mascot-* decidono quale si vede.
+.mascot__broccoli {
+  display: var(--mascot-broccoli);
+}
+
+.mascot__avocado {
+  display: var(--mascot-avocado);
+}
+
+.mascot__pear {
+  display: var(--mascot-pear);
+}
+
+.mascot__skin {
+  fill: var(--color-avocado-skin);
+}
+
+.mascot__flesh {
+  fill: var(--color-avocado-flesh);
+}
+
+.mascot__seed {
+  fill: var(--color-avocado-seed);
+}
+
+.mascot__seed-light {
+  fill: white;
+  opacity: 0.35;
+}
+
+.mascot__fruit {
+  fill: var(--color-primary);
+}
+
+.mascot__stem {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.mascot__leaf {
+  fill: var(--color-accent);
+}
+
+.mascot__highlight {
+  fill: color-mix(in oklab, var(--color-primary) 55%, white);
+}
+
+.mascot__eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blink 5s ease-in-out infinite;
+}
+
+.mascot__sclera {
+  fill: white;
+}
+
+.mascot__pupil {
+  fill: #2b2a26;
+}
+
+.mascot__glint {
+  fill: white;
+}
+
+.mascot__smile {
+  fill: none;
+  stroke: #2b2a26;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.mascot__cheek {
+  fill: var(--color-accent);
+  opacity: 0.5;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(2deg) translateY(-2px);
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70%,
+  90% {
+    transform: rotate(-18deg);
+  }
+
+  80% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot__body,
+  .mascot__arm--wave,
+  .mascot__eye {
+    animation: none;
+  }
+}

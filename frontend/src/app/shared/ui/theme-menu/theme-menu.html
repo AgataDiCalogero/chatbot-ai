@@ -1,0 +1,74 @@
+<div class="menu" [class.menu--start]="opensToStart()">
+  <button
+    #trigger
+    type="button"
+    class="menu__trigger"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="text.toggleLabel + ': ' + currentLabel()"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <svg
+      class="menu__icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      @switch (value()) {
+        @case ('light') {
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        }
+        @case ('dark') {
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        }
+        @case ('earth') {
+          <path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 11-9 2 0 4 .5 5 1-1 7-4 15-9 15z" />
+          <path d="M4 20c3-5 6-8 11-11" />
+        }
+        @default {
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+        }
+      }
+    </svg>
+    <span class="menu__label">{{ currentLabel() }}</span>
+    <svg
+      class="menu__chevron"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  @if (open()) {
+    <div class="menu__list" role="menu" [attr.aria-label]="text.toggleLabel">
+      @for (option of options; track option.value; let i = $index) {
+        <button
+          #item
+          type="button"
+          role="menuitemradio"
+          class="menu__item"
+          [attr.aria-checked]="value() === option.value"
+          (click)="select(option.value)"
+          (keydown)="onMenuKeydown($event, i)"
+        >
+          <span class="menu__check" aria-hidden="true"></span>
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  }
+</div>

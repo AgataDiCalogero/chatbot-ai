@@ -1,0 +1,43 @@
+<article class="card" [class.card--detailed]="recipe().details !== null">
+  @if (recipe().imageUrl; as imageUrl) {
+    <img class="card__image" [src]="imageUrl" alt="" width="556" height="370" loading="lazy" />
+  } @else {
+    <div class="card__image card__image--empty" aria-hidden="true"></div>
+  }
+
+  <div class="card__body">
+    <h2 class="card__title" lang="en">{{ recipe().title }}</h2>
+    @if (meta()) {
+      <p class="card__meta">{{ meta() }}</p>
+    }
+    <ul class="card__tags" [attr.aria-label]="text.tagsLabel">
+      @for (tag of tags(); track tag; let first = $first) {
+        <li class="card__tag" [class.card__tag--accent]="!first">{{ tag }}</li>
+      }
+    </ul>
+
+    @if (recipe().sourceUrl; as sourceUrl) {
+      <a class="card__source" [href]="sourceUrl" target="_blank" rel="noopener noreferrer">
+        {{ text.source }}
+        <span class="visually-hidden">{{ text.opensInNewTab }}</span>
+      </a>
+    }
+  </div>
+
+  @if (recipe().details; as details) {
+    <section class="card__details">
+      <h3 class="card__subtitle">{{ text.ingredients }}</h3>
+      <ul class="card__list" lang="en">
+        @for (item of details.ingredients; track $index) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <h3 class="card__subtitle">{{ text.instructions }}</h3>
+      <ol class="card__list card__list--steps" lang="en">
+        @for (step of details.instructions; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </section>
+  }
+</article>
